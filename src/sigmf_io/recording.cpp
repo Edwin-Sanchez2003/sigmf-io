@@ -52,4 +52,11 @@ int64_t Recording::get_capture_size(const int64_t capture_idx, const int64_t cha
     return sample_count;
 }
 
+int64_t Recording::size(const int64_t channel) const
+{
+    return this->data.size(this->meta.captures(), channel);
+}
+
 } // end sigmf_io namespace
+
+

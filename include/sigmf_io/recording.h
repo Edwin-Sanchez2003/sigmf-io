@@ -41,6 +41,11 @@ public:
 
     template <typename OutputT>
     std::vector<OutputT> get_capture_samples(const int64_t capture_idx, const int64_t channel = 1) const;
+
+    // Returns the number of samples in the dataset.
+    // Must factor in header_bytes, footer_bytes, and channel.
+    // Implicitly uses the Metadata captures array for convenience.
+    int64_t size(const int64_t channel = 1) const;
 };
 
 template <typename OutputT>
