@@ -23,6 +23,11 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(mio)
 
 # ── FetchContent for jsoncons ─────────────────────────────────────────
+# Don't build jsoncons' own test/tool/example targets. Its test flags
+# add -Werror, and we only need the headers.
+set(JSONCONS_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
+set(JSONCONS_BUILD_TOOLS    OFF CACHE BOOL "" FORCE)
+set(JSONCONS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     jsoncons
     GIT_REPOSITORY https://github.com/danielaparker/jsoncons.git
@@ -76,6 +81,8 @@ add_library(sigmf_io STATIC
     src/sigmf_io/spec_validator_factory.cpp
     include/sigmf_io/constants.h
 )
+
+target_compile_options(sigmf_io PRIVATE -Werror)
 
 add_dependencies(sigmf_io sigmf_schema_header)
 
